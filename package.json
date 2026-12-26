@@ -1,13 +1,17 @@
 {
   "name": "react-example",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "dev:web": "vite --port=1420 --host=127.0.0.1",
     "start": "tsx server.ts",
     "build": "vite build",
     "preview": "vite preview",
+    "tauri:dev": "npx @tauri-apps/cli@2 dev",
+    "tauri:build": "npx @tauri-apps/cli@2 build",
+    "version:bump": "node scripts/bump-version.mjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

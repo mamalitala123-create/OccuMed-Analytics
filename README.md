@@ -274,6 +274,34 @@ Deploy anywhere that supports Node.js (`>= 20`), such as Cloud Run, Railway, Ren
 
 ---
 
+## Windows Desktop Installer (Tauri 2 + GitHub Actions)
+
+This repository includes a ready-to-run **Tauri 2** desktop setup (`src-tauri/`) and an automated GitHub Actions workflow (`.github/workflows/build-windows.yml`) that compiles Windows installers on every push to `main` or `master`:
+
+- **Installer formats**: NSIS setup (`.exe`, per-user install with no admin rights required) and Windows Installer (`.msi`).
+- **Download from GitHub**:
+  1. Push changes to `main` or `master` (or trigger manually via **Actions → Build Windows Installer (Tauri 2) → Run workflow**).
+  2. Open the completed workflow run under the **Actions** tab.
+  3. Download **`OccuMed-Analytics-Windows-Installers`** from the **Artifacts** section.
+- **Automatic Semantic Versioning (SemVer)**: Every push to `main`/`master` automatically runs `scripts/bump-version.mjs auto` to keep `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml` in sync based on commit message keywords and diff size:
+  - **Major (`X+1.0.0`)**: `BREAKING CHANGE`, `!:`, `major`, or large changes (`>= 12` files / `>= 800` lines).
+  - **Minor (`X.Y+1.0`)**: `feat:`, `feature:`, `add`, or medium changes (`>= 4` files / `>= 150` lines).
+  - **Patch (`X.Y.Z+1`)**: fixes, styling, docs, small updates.
+  - Commits the updated version with `[skip ci]` (preventing build loops), creates tag `vX.Y.Z`, uploads versioned artifacts (`OccuMed-Analytics-vX.Y.Z-Windows`), and publishes the Windows `.exe` / `.msi` installers on **Releases**.
+- **Manual version bump (local)**:
+  ```bash
+  npm run version:bump -- patch   # or: minor | major | auto | check
+  ```
+- **Local Desktop Build** *(requires Rust + Visual Studio Build Tools on Windows)*:
+  ```bash
+  npm run tauri:dev     # Run desktop window in development mode
+  npm run tauri:build   # Compile release .exe and .msi installers
+  ```
+
+> **Note:** All core features — Excel/CSV import, clinical analytics, interactive charts, PDF/Excel/CSV/HTML exports, RBAC, local storage, and the offline clinical rule engine — work 100% locally inside the Tauri 2 desktop app without requiring a backend server.
+
+---
+
 ## Medical & Methodological Disclaimer
 
 > Automated calculations, screening classifications, risk indices, and AI-generated narratives are provided **strictly for occupational health surveillance, data analysis, and triage support**. They distinguish screening findings and statistical associations from confirmed clinical diagnoses and **never** establish causation from cross-sectional associations or replace clinical evaluation by a licensed occupational medicine physician.

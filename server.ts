@@ -39,6 +39,7 @@ app.get("/api/health", (_req, res) => {
 const EXCLUDED_ENTRIES = new Set([
   "node_modules",
   "dist",
+  "target",
   ".git",
   ".env",
   ".env.local",
