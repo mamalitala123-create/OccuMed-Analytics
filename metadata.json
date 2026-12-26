@@ -1,0 +1,6 @@
+{
+  "name": "OccuMed Analytics",
+  "description": "Enterprise Occupational Health Examination Management & Clinical Analytics Dashboard with bilingual Persian/English support, automated clinical screening, interactive Recharts visualizations, AI-powered analysis, and PDF/Excel reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
