@@ -1,6 +1,6 @@
 [package]
 name = "occumed-analytics"
-version = "1.0.0"
+version = "1.1.0"
 description = "OccuMed Analytics — Occupational Health Examination Management & Clinical Analytics Dashboard"
 authors = ["OccuMed Analytics"]
 edition = "2021"
